@@ -173,9 +173,18 @@ def shape_components(folder: Path, stem: str) -> tuple[Path, ...]:
 
 
 def png_name(chart_date: date, region: str) -> str:
-    """Return the standard regional PNG name for a chart date."""
+    """Return the regional PNG name, including month/year at date boundaries."""
     start, end = release_range(chart_date)
-    return f"{start.year}_{start.month:02d}_{start.day:02d}-{end.day:02d}_{region}.png"
+    start_part = start.strftime("%Y_%m_%d")
+
+    if start.year != end.year:
+        end_part = end.strftime("%Y_%m_%d")
+    elif start.month != end.month:
+        end_part = end.strftime("%m_%d")
+    else:
+        end_part = f"{end.day:02d}"
+
+    return f"{start_part}-{end_part}_{region}.png"
 
 
 def build_jobs(run_date: date, stage: str) -> list[CopyJob]:
