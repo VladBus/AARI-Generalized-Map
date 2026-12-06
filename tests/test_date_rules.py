@@ -30,6 +30,20 @@ class DateRuleTests(unittest.TestCase):
             png_name(date(2026, 10, 20), "Восток"), "2026_10_18-20_Восток.png"
         )
 
+    def test_region_png_names_across_month_boundary(self):
+        """Include the ending month when the release period crosses a month."""
+        self.assertEqual(
+            png_name(date(2026, 12, 1), "Запад"),
+            "2026_11_29-12_01_Запад.png",
+        )
+
+    def test_region_png_names_across_year_boundary(self):
+        """Include the full ending date when the release period crosses a year."""
+        self.assertEqual(
+            png_name(date(2027, 1, 1), "Восток"),
+            "2026_12_30-2027_01_01_Восток.png",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
